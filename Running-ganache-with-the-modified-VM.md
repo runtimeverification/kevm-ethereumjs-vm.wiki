@@ -35,11 +35,12 @@
   $ node_modules/.bin/truffle compile 
   ```
 
-* download and place [this simplified test file](https://gist.github.com/anvacaru/24a09c588e9590dad296200c1a9c86a5) anywhere in the `openzeppelin-solidity/test` folder
+* download and place [this simplified test file](https://gist.github.com/anvacaru/24a09c588e9590dad296200c1a9c86a5) anywhere in the `openzeppelin-solidity/test` folder (*optional*)
 
 ### **Running ganache-cli with the modified VM:**
 
-* Open a terminal and launch the `cli` executable which was built earlier
+* Open a terminal and launch the `cli.js` executable which was built earlier in `ganache-cli`
+
 * Open a second terminal and launch the `kevm-vm` instance with the arguments for **port** `8080` and **address** `127.0.0.1`
 
 * Open a third terminal in which you send a `truffle test` command
