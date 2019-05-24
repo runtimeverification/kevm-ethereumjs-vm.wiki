@@ -1,16 +1,30 @@
 ### **Prerequisites:**
 * Node
 * Npm
-* Kevm-vm
 
-### **Setup:**
+### **Installing KEVM-VM**
+* Follow the instructions from the evm-semantics [Readme.md](https://github.com/kframework/evm-semantics#installingbuilding) and build the LLVM backend
+* To build the `kevm-vm` use the following command in the `evm-semantics` repo
+  ```sh
+  $ make build-node
+  ```
+**Note:** For more debug information, you need to build `K` with the flag `-Dproject.build.type=Debug`
+  ```sh
+  $ mvn package -Dproject.build.type=Debug -DskipTests
+  ```
+
+### **Building Ganache and EthereumJS-VM:**
 * Clone the required repositories and initialize them:
    1. ganache-cli `git@github.com:trufflesuite/ganache-cli.git`
       1. `cd ganache-cli && npm install && cd ../`
    2. ganache-core `git@github.com:trufflesuite/ganache-core.git`
       1. `cd ganache-core && npm install && cd ../`
    3. modified ethereumjs-vm `git@github.com:runtimeverification/ethereumjs-vm.git`
-      1. `cd ethereumjs-vm && npm install && cd ../`
+      1. `cd ethereumjs-vm && npm install `
+      2. generate the protobuf file 
+      ```sh
+      $ protoc --js_out=import_style=commonjs,binary:. lib/proto/msg.proto
+      ```
 * Link together the repositories
   ```sh
   $ cd ethereumjs-vm/
@@ -37,16 +51,6 @@
 
 * download and place [this simplified test file](https://gist.github.com/anvacaru/24a09c588e9590dad296200c1a9c86a5) anywhere in the `openzeppelin-solidity/test` folder (*optional*)
 
-### **Installing KEVM-VM**
-* Follow the instructions from the evm-semantics [Readme.md](https://github.com/kframework/evm-semantics#installingbuilding) and build the LLVM backend
-* To build the `kevm-vm` use the following command in the `evm-semantics` repo
-  ```sh
-  $ make build-node
-  ```
-**Note:** For more debug information, you need to build `K` with the flag `-Dproject.build.type=Debug`
-  ```sh
-  $ mvn package -Dproject.build.type=Debug -DskipTests
-  ```
 ### **Running ganache-cli with the modified VM:**
 
 * Open a terminal and launch the `cli.js` executable which was built earlier in `ganache-cli`
